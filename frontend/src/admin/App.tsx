@@ -73,6 +73,9 @@ const LICENSE_PAGE: Page | null = license
 /** Pages that change the saved settings with Save changes. The other pages save their own data. */
 const DRAFT_PAGES = new Set(['/styles', '/settings'])
 
+/** Pages that need the full width (block list, preview and inspector side by side): the sidebar starts collapsed. */
+const WIDE_PAGES = new Set(['/styles'])
+
 const menuItems = PAGES.flatMap(({ icon, key, label }) => [
   ...(key === '/settings' ? [{ type: 'divider' as const }] : []),
   { icon, key, label }
@@ -126,6 +129,7 @@ export default function App() {
       <CodenomiShell
         actions={actions}
         activeKey={page.key}
+        autoCollapse={WIDE_PAGES.has(page.key)}
         bottomMenuItems={bottomMenuItems}
         logo={<NomiLogo />}
         menuItems={menuItems}

@@ -24,6 +24,8 @@ type Props = {
   onThemeModeChange?: (mode: CodenomiThemeMode) => void
   companyUrl?: string
   showCompany?: boolean
+  /** Collapse the sidebar on this page (e.g. a wide editor). The user can open it until they leave the page. */
+  autoCollapse?: boolean
   children: ReactNode
 }
 
@@ -66,18 +68,31 @@ export function CodenomiShell({
   onThemeModeChange,
   companyUrl,
   showCompany = true,
+  autoCollapse = false,
   children,
 }: Props) {
   const { token } = theme.useToken()
   const screens = Grid.useBreakpoint()
   const isMobile = screens.md === false
   const storageKey = `codenomi-${pluginSlug}-sider-collapsed`
+  // The user's own choice, saved. An autoCollapse page ignores it and starts collapsed.
   const [collapsed, setCollapsed] = useState(() => readCollapsed(storageKey))
+  // The autoCollapse page on which the user opened the sidebar; it closes again on the next visit.
+  const [openedOn, setOpenedOn] = useState<string | null>(null)
+  const [shownKey, setShownKey] = useState(activeKey)
+  if (shownKey !== activeKey) {
+    // A new page: forget the sidebar opened on the previous one (state adjusted during render, no effect).
+    setShownKey(activeKey)
+    setOpenedOn(null)
+  }
   const [drawerOpen, setDrawerOpen] = useState(false)
 
   useEffect(() => writeCollapsed(storageKey, collapsed), [storageKey, collapsed])
 
-  const showLabels = isMobile || !collapsed
+  const openHere = openedOn === activeKey
+  const isCollapsed = autoCollapse ? !openHere : collapsed
+  const toggleCollapsed = () => (autoCollapse ? setOpenedOn(openHere ? null : activeKey) : setCollapsed((c) => !c))
+  const showLabels = isMobile || !isCollapsed
   const adminBar = isMobile ? WP_ADMIN_BAR_MOBILE : WP_ADMIN_BAR
 
   const navigate: MenuProps['onClick'] = ({ key }) => {
@@ -199,7 +214,7 @@ export function CodenomiShell({
         <Layout.Sider
           width={SIDER_WIDTH}
           collapsedWidth={SIDER_COLLAPSED_WIDTH}
-          collapsed={collapsed}
+          collapsed={isCollapsed}
           trigger={null}
           style={{
             borderInlineEnd: `1px solid ${token.colorBorderSecondary}`,
@@ -221,9 +236,9 @@ export function CodenomiShell({
         >
           <Button
             type="text"
-            icon={<Icon icon={isMobile ? MenuIcon : collapsed ? PanelLeftOpen : PanelLeftClose} />}
-            onClick={() => (isMobile ? setDrawerOpen(true) : setCollapsed((c) => !c))}
-            aria-label={isMobile ? 'Open menu' : collapsed ? 'Expand menu' : 'Collapse menu'}
+            icon={<Icon icon={isMobile ? MenuIcon : isCollapsed ? PanelLeftOpen : PanelLeftClose} />}
+            onClick={() => (isMobile ? setDrawerOpen(true) : toggleCollapsed())}
+            aria-label={isMobile ? 'Open menu' : isCollapsed ? 'Expand menu' : 'Collapse menu'}
           />
           <Typography.Title level={2} style={{ margin: 0, fontSize: 24, flex: 1, minWidth: 0 }} ellipsis>
             {title}
