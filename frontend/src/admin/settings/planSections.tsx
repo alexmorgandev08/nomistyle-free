@@ -1,7 +1,7 @@
 import { __ } from '@wordpress/i18n'
 
 import SettingRow from '../SettingRow'
-import { KeyIcon, PlugIcon, PuzzleIcon, SparkIcon, TransferIcon } from '../settingsIcons'
+import { KeyIcon, PuzzleIcon, SparkIcon, TransferIcon } from '../settingsIcons'
 import ProBadge from '../upgrade/ProBadge'
 import { SHOW_PRO_FEATURES } from '../upgrade/showProFeatures'
 import UpgradeCard from '../upgrade/UpgradeCard'
@@ -40,22 +40,6 @@ export const planSections = (): SettingsSection[] => !SHOW_PRO_FEATURES ? [] : [
           __('Build a design system from your website address.', 'nomistyle'),
           __('Works with OpenAI, Anthropic, Gemini, Grok, DeepSeek, Mistral, OpenRouter and Ollama.', 'nomistyle'),
           __('AI only suggests. Nothing changes until you apply it.', 'nomistyle')
-        ]}
-      />
-    )
-  },
-  {
-    badge: <ProBadge />,
-    icon: PlugIcon,
-    id: 'mcp',
-    label: __('MCP connection', 'nomistyle'),
-    render: () => (
-      <UpgradeCard
-        description={__('Let AI apps such as Claude, Cursor and VS Code read and change your styles.', 'nomistyle')}
-        features={[
-          __('Apps sign in with a WordPress application password.', 'nomistyle'),
-          __('Choose read only, make changes, or ask before each change.', 'nomistyle'),
-          __('See the connected apps and disconnect them at any time.', 'nomistyle')
         ]}
       />
     )

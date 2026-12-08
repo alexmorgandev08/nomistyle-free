@@ -1,12 +1,11 @@
 import { DropdownMenu, MenuGroup, MenuItem } from '@wordpress/components'
 import { __ } from '@wordpress/i18n'
+import { EllipsisVertical } from 'lucide-react'
 
-/** Gutenberg's "more" (⋮) icon. @wordpress/icons is not a WordPress script, so it is drawn here. */
-const MORE_ICON = (
-  <svg aria-hidden height="24" viewBox="0 0 24 24" width="24">
-    <path d="M13 19h-2v-2h2v2zm0-6h-2v-2h2v2zm0-6h-2V5h2v2z" />
-  </svg>
-)
+import { Icon } from '../codenomi-ui/Icon'
+
+/** The "more" (⋮) icon, 24px like Gutenberg's own menu icons (Lucide, Codenomi design system). */
+const MORE_ICON = <Icon icon={EllipsisVertical} size={24} />
 
 /** A menu item added by a feature, e.g. Nomi Style Pro's "Save as preset". */
 export interface StyleMenuAction {

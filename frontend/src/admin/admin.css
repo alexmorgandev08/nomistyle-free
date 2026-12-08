@@ -1,23 +1,85 @@
 /* Nomi Style admin screen: a full-height app in the Nomi Style design system (tokens in style.css). */
 
-#nomistyle-root.wrap {
-  margin: 0 0 0 -20px;
+/*
+ * The page shell (sidebar, header, light/dark switch) is codenomi-ui/CodenomiShell; PHP pins it to the window
+ * (Views/Head.php). Inside the admin, the --gs-* tokens of the custom components follow the Codenomi
+ * palette (codenomi-ui/theme.ts) with Nomi Style's own primary color (brand.ts). The block-editor panel keeps the shared tokens (style.css).
+ */
+.gs-admin.gs-ui {
+  --gs-accent: #7c3aed;
+  --gs-accent-hover: #6d28d9;
+  --gs-accent-soft: rgba(167, 139, 250, 16%);
+  --gs-accent-text: #a78bfa;
+  --gs-link-hover: #c4b5fd;
+  --gs-ink: rgba(255, 255, 255, 88%);
+  --gs-label: rgba(255, 255, 255, 60%);
+  --gs-muted: rgba(255, 255, 255, 45%);
+  --gs-line: #273041;
+  --gs-line-2: #1e2633;
+  --gs-surface: #141a24;
+  --gs-surface-2: #141a24;
+  --gs-canvas: #0b0f17;
+  --gs-selected: rgba(167, 139, 250, 16%);
+  --gs-set-bg: rgba(167, 139, 250, 16%);
+  --gs-set-fg: #a78bfa;
+  --gs-font: 'Inter', -apple-system, blinkmacsystemfont, 'Segoe UI', roboto, sans-serif;
+
+  /* Native scroll bars and form parts follow the theme (no white scroll bars in dark mode). */
+  color-scheme: dark;
+  height: 100%;
 }
 
-/* The app fills the screen, so the WordPress footer would only sit under it. */
-body:has(.gs-admin) #wpfooter {
+.gs-admin.gs-ui.is-light {
+  --gs-accent: #7c3aed;
+  --gs-accent-hover: #6d28d9;
+  --gs-accent-soft: rgba(124, 58, 237, 10%);
+  --gs-accent-text: #7c3aed;
+  --gs-link-hover: #6d28d9;
+  --gs-ink: rgba(15, 23, 42, 88%);
+  --gs-label: rgba(15, 23, 42, 60%);
+  --gs-muted: rgba(15, 23, 42, 45%);
+  --gs-line: #e2e8f0;
+  --gs-line-2: #eef2f6;
+  --gs-surface: #fff;
+  --gs-surface-2: #fff;
+  --gs-canvas: #f8fafc;
+  --gs-selected: rgba(124, 58, 237, 10%);
+  --gs-set-bg: rgba(124, 58, 237, 10%);
+  --gs-set-fg: #7c3aed;
+
+  color-scheme: light;
+}
+
+/* The actions under the presets (AI, Save as preset): their own row of the inspector, like a section. */
+.gs-presets__actions {
+  border-bottom: 1px solid var(--gs-line);
+  padding: 10px var(--gs-section-x);
+}
+
+.gs-presets__actions:empty {
   display: none;
 }
 
-body:has(.gs-admin) #wpbody-content {
-  padding-bottom: 0;
+/* Text buttons (shared style.css) use the readable accent: the plain primary is too dark on the dark surface. */
+.gs-admin .gs-text-btn:not(.is-destructive) {
+  color: var(--gs-accent-text);
 }
 
-.gs-admin {
-  --gs-top-h: 60px;
-  --gs-app-h: calc(100vh - 32px - var(--gs-top-h));
-  background: var(--gs-surface);
-  min-height: calc(100vh - 32px);
+/* "Custom" preset status is a note, not a link or a selection: secondary text, not blue. */
+.gs-admin .gs-presets__status.is-modified {
+  color: var(--gs-label);
+}
+
+/* A record's title in a table or list (TitleLink.tsx): text color, the primary color on hover and focus. */
+.gs-admin a.gs-title-link {
+  color: var(--gs-ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.gs-admin a.gs-title-link:is(:hover, :focus-visible) {
+  color: var(--gs-accent-text);
+  text-decoration: underline;
 }
 
 /* wp-admin colors headings dark; the app's own headings follow the theme. Thumbnails keep their block styles. */
@@ -26,105 +88,17 @@ body:has(.gs-admin) #wpbody-content {
   font-family: var(--gs-font);
 }
 
-/*
- * wp-admin form CSS sets properties antd leaves unset (WP 7 gives text inputs min-height: 40px),
- * which stretches antd fields. Reset them for antd controls only.
- */
-.gs-admin :is(.ant-input, .ant-input-number-input, .ant-select-selection-search-input) {
-  min-height: 0;
-}
-
-/* Top bar */
-.gs-admin__header {
-  align-items: center;
-  background: var(--gs-topbar);
-  border-bottom: 1px solid var(--gs-line);
-  box-sizing: border-box;
-  color: var(--gs-label);
-  display: flex;
-  gap: 24px;
-  height: var(--gs-top-h);
-  padding: 0 20px;
-  position: sticky;
-  top: 32px;
-  z-index: 10;
-}
-
-.gs-admin__brand {
-  align-items: baseline;
-  display: flex;
-  gap: 6px;
-}
-
-.gs-admin__brand h1 {
-  font-size: 16px;
-  font-weight: 800;
-  margin: 0;
-  padding: 0;
-}
-
-.gs-admin__tabs {
-  display: flex;
-  gap: 4px;
-}
-
-.gs-admin__tabs a {
-  border-radius: 6px;
-  color: var(--gs-label);
-  font-size: 13px;
-  padding: 8px 14px;
-  text-decoration: none;
-}
-
-.gs-admin__tabs a:hover {
-  color: var(--gs-ink);
-}
-
-.gs-admin__tabs a:focus {
-  box-shadow: none;
-}
-
-.gs-admin__tabs a.is-active {
-  background: var(--gs-selected);
-  color: var(--gs-ink);
-}
-
-.gs-admin__actions {
-  align-items: center;
-  display: flex;
-  gap: 10px;
-  margin-inline-start: auto;
-}
-
-.gs-admin__saved {
-  color: var(--gs-ok-fg);
-}
-
-.gs-admin__unsaved {
-  color: var(--gs-muted-2);
-}
-
-.gs-admin__header .gs-theme-toggle {
-  height: 36px;
-  width: 36px;
-}
-
-.gs-admin__saved,
-.gs-admin__unsaved {
-  font-size: 13px;
-}
-
-.gs-admin__notice {
-  margin: 12px;
-}
-
 /* Global Styles: block list | canvas | inspector */
 .gs-global {
   display: grid;
   grid-template-areas: "rail canvas inspector";
+
   /* Side columns grow with the screen; the canvas keeps at least 360px. */
   grid-template-columns: clamp(240px, 16vw, 300px) minmax(360px, 1fr) clamp(340px, 24vw, 420px);
-  height: var(--gs-app-h);
+  border: 1px solid var(--gs-line-2);
+  border-radius: 12px;
+  height: 100%;
+  overflow: hidden;
 }
 
 .gs-global__rail,
@@ -330,6 +304,7 @@ body:has(.gs-admin) #wpbody-content {
 .gs-global__inspector {
   --gs-label-w: 112px;
   --gs-section-x: 16px;
+
   background: var(--gs-surface);
   border-left: 1px solid var(--gs-line);
   grid-area: inspector;
@@ -458,7 +433,9 @@ body:has(.gs-admin) #wpbody-content {
   flex: 1;
   justify-content: center;
   min-height: 0;
-  padding: 40px 20px;
+
+  /* Less space around the page on smaller screens, so the preview keeps its width. */
+  padding: clamp(16px, 2.5vw, 40px) clamp(12px, 1.2vw, 20px);
   position: relative;
 }
 
@@ -508,20 +485,6 @@ body:has(.gs-admin) #wpbody-content {
   word-break: break-word;
 }
 
-/* Settings: title, icon tabs, then one card of setting rows per tab */
-.gs-settings {
-  max-width: 1120px;
-  padding: 24px;
-}
-
-/* Section list on the left, the open section's card on the right */
-.gs-settings__layout {
-  align-items: start;
-  display: grid;
-  gap: 24px;
-  grid-template-columns: 220px minmax(0, 1fr);
-}
-
 .gs-settings__section-title {
   border-bottom: 1px solid var(--gs-line);
   font-size: 15px;
@@ -565,19 +528,7 @@ body:has(.gs-admin) #wpbody-content {
   padding: 1px 6px;
 }
 
-/* Nomi Style Pro in the free plugin: PRO tag, dimmed setting rows, upgrade cards */
-.gs-pro-badge {
-  background: var(--gs-accent-soft);
-  border-radius: 4px;
-  color: var(--gs-accent-text);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  line-height: 16px;
-  padding: 0 5px;
-  text-transform: uppercase;
-}
-
+/* Nomi Style Pro in the free plugin: dimmed setting rows, upgrade cards (the PRO tag is an antd Tag) */
 .gs-setting-row.is-muted .gs-setting-row__title,
 .gs-setting-row.is-muted .gs-setting-row__icon {
   opacity: 0.6;
@@ -623,22 +574,11 @@ body:has(.gs-admin) #wpbody-content {
   position: absolute;
 }
 
-/* Light theme: grey page, white card. Dark theme: the card is one step lighter than the page. */
-.gs-ui.is-light:has(.gs-settings) {
-  background: var(--gs-surface-2);
-}
-
-.gs-settings__title {
-  font-size: 20px;
-  font-weight: 600;
-  margin: 0 0 16px;
-}
-
 .gs-settings__card {
   background: var(--gs-surface-2);
   border: 1px solid var(--gs-line);
   border-radius: 14px;
-  box-shadow: 0 1px 2px rgb(16 24 40 / 4%);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 4%);
   padding: 0 20px;
 }
 
@@ -664,7 +604,7 @@ body:has(.gs-admin) #wpbody-content {
 }
 
 .gs-setting-row__text {
-  align-items: center;
+  align-items: flex-start;
   display: flex;
   gap: 12px;
 }
@@ -673,12 +613,26 @@ body:has(.gs-admin) #wpbody-content {
   color: var(--gs-muted);
   flex: 0 0 18px;
   height: 18px;
+  margin-top: 1px;
 }
 
 .gs-setting-row__icon svg {
   display: block;
   height: 100%;
   width: 100%;
+}
+
+.gs-setting-row__body {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.gs-setting-row__head {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .gs-admin .gs-setting-row__title {
@@ -688,32 +642,13 @@ body:has(.gs-admin) #wpbody-content {
   margin: 0;
 }
 
-/* Info icon that shows the help text in a tooltip */
-.gs-setting-row__info {
-  background: none;
-  border: 0;
-  border-radius: 50%;
-  color: var(--gs-muted);
-  cursor: help;
-  display: flex;
-  height: 16px;
-  margin-inline-start: -4px;
-  padding: 0;
-  width: 16px;
-}
-
-.gs-setting-row__info:hover {
-  color: var(--gs-ink);
-}
-
-.gs-setting-row__info:focus-visible {
-  outline: 2px solid var(--gs-accent);
-  outline-offset: 2px;
-}
-
-.gs-setting-row__info svg {
-  height: 100%;
-  width: 100%;
+/* Help text under the title: 12px, secondary color (--gs-label keeps 4.5:1 contrast) */
+.gs-admin .gs-setting-row__description {
+  color: var(--gs-label);
+  font-size: 12px;
+  line-height: 18px;
+  margin: 0;
+  max-width: 64ch;
 }
 
 /* Stacked rows line the control up with the title, past the icon. */
@@ -760,10 +695,6 @@ body:has(.gs-admin) #wpbody-content {
 }
 
 @media (width <= 782px) {
-  .gs-settings__layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .gs-setting-row {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -850,27 +781,6 @@ body:has(.gs-admin) #wpbody-content {
 }
 
 @media (width <= 782px) {
-  #nomistyle-root.wrap {
-    margin-left: -10px;
-  }
-
-  .gs-admin {
-    --gs-app-h: auto;
-  }
-
-  .gs-admin__header {
-    flex-wrap: wrap;
-    gap: 8px;
-    height: auto;
-    padding: 12px 16px;
-    position: static;
-  }
-
-  .gs-admin__actions {
-    margin-inline-start: 0;
-    width: 100%;
-  }
-
   .gs-global {
     grid-template-areas:
       "rail"
@@ -884,7 +794,4 @@ body:has(.gs-admin) #wpbody-content {
     max-height: 40vh;
   }
 
-  .gs-settings {
-    padding: 16px;
-  }
 }

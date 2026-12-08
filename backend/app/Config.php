@@ -22,6 +22,11 @@ class Config
      */
     public const UPGRADE_URL = 'https://nomistyle.co/pricing';
 
+    /**
+     * The plugin's support forum on WordPress.org.
+     */
+    public const SUPPORT_URL = 'https://wordpress.org/support/plugin/nomistyle/';
+
     public const TITLE = 'Nomi Style';
 
     public const VAR_PREFIX = 'GUTEN_STYLE_';
@@ -126,12 +131,19 @@ class Config
 
     public static function addOption($option, $value, $autoload = false)
     {
-        return add_option(self::withPrefix($option), $value, '', $autoload ? 'yes' : 'no');
+        return add_option(self::withPrefix($option), $value, '', (bool) $autoload);
     }
 
+    /**
+     * Saves a Nomi Style option.
+     *
+     * @param string    $option   the option name, without the prefix
+     * @param mixed     $value    the value to store
+     * @param bool|null $autoload null keeps the current setting (WordPress decides for a new option)
+     */
     public static function updateOption($option, $value, $autoload = null)
     {
-        return update_option(self::withPrefix($option), $value, \is_null($autoload) ? null : 'yes');
+        return update_option(self::withPrefix($option), $value, \is_null($autoload) ? null : (bool) $autoload);
     }
 
     public static function deleteOption($option)

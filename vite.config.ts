@@ -63,6 +63,21 @@ function runtimeUrls(): Plugin {
   }
 }
 
+/**
+ * codenomi-ui/fonts.css (shared by every Codenomi plugin, kept unchanged) points at ./fonts/. Library mode
+ * would inline the font into the CSS, so its URL becomes a runtime URL; scripts/build.mjs copies the file.
+ */
+function codenomiFonts(): Plugin {
+  return {
+    enforce: 'pre',
+    name: 'gs-codenomi-fonts',
+    transform(code, id) {
+      if (!id.split('?')[0].endsWith(`${path.sep}codenomi-ui${path.sep}fonts.css`)) return null
+      return code.replaceAll("url('./fonts/", `url('${RUNTIME_URL_PREFIX}fonts/`)
+    }
+  }
+}
+
 const ROOT = import.meta.dirname
 const SRC = path.join(ROOT, 'frontend', 'src') + path.sep
 
@@ -146,6 +161,7 @@ export default defineConfig(() => {
         jsxRuntime: 'automatic'
       }),
       overlay(overlayDir),
+      codenomiFonts(),
       tsconfigPaths(),
       runtimeUrls(),
       selfContained(overlayDir)

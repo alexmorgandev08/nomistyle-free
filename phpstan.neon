@@ -3,6 +3,9 @@ parameters:
     level: 5
     disallowedClasses:
 
+    stubFiles:
+        - tests/phpstan/wordpress.stub
+
     scanDirectories:
         - vendor/bitapps
 

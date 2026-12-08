@@ -1,5 +1,5 @@
 import { __ } from '@wordpress/i18n'
-import { App, Button, Input, Segmented } from 'antd'
+import { App, Button, Input, Radio } from 'antd'
 import { useState } from 'react'
 
 import { type AdvancedOptions, CONTENT_SELECTOR_MAX_LENGTH, isValidContentSelector } from '../../shared/settings'
@@ -21,9 +21,10 @@ export default function AdvancedSection({ config, onChange }: SectionProps) {
         icon={CodeIcon}
         title={__('CSS output', 'nomistyle')}
       >
-        <Segmented
+        <Radio.Group
           block
-          onChange={value => set({ cssFile: value === 'file' })}
+          onChange={event => set({ cssFile: event.target.value === 'file' })}
+          optionType="button"
           options={[
             { label: __('Inline', 'nomistyle'), value: 'inline' },
             { label: __('Cached file', 'nomistyle'), value: 'file' }

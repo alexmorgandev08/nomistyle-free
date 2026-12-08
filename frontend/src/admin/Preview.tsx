@@ -1,3 +1,4 @@
+import { Code } from "lucide-react";
 import { Spin } from "antd";
 import { useEffect, useRef, useState } from "react";
 import { __, _n, sprintf } from "@wordpress/i18n";
@@ -7,6 +8,7 @@ import { writeStyleElement } from "../shared/styleElement";
 import { type Device } from "../shared/schema";
 import { adminData } from "./data";
 import { markSelection, SELECTION_CSS } from "./previewSelection";
+import { Icon } from "../codenomi-ui/Icon";
 
 const DEVICE_WIDTHS: Record<Device, string> = {
   desktop: "100%",
@@ -111,16 +113,7 @@ export default function Preview({
           onClick={() => setShowCss((value) => !value)}
           type="button"
         >
-          <svg aria-hidden viewBox="0 0 24 24">
-            <path
-              d="m16 18 6-6-6-6M8 6l-6 6 6 6"
-              fill="none"
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-            />
-          </svg>
+          <Icon icon={Code} />
           {__("CSS", "nomistyle")}
         </button>
       </div>

@@ -66,7 +66,12 @@ final class InstallerProvider
         Hooks::doAction($this->_deactivateHook, $networkWide);
     }
 
-    public static function registerUninstaller($networkWide)
+    /**
+     * WordPress calls the uninstall hook without arguments.
+     *
+     * @param bool $networkWide
+     */
+    public static function registerUninstaller($networkWide = false): void
     {
         Hooks::doAction(self::$_uninstallHook, $networkWide);
     }

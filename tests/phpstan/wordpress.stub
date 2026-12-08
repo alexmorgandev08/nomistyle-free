@@ -1,0 +1,15 @@
+<?php
+
+/*
+ * Corrects WordPress PHPDoc that is wrong for PHPStan. A stub changes only the PHPDoc of the methods it lists.
+ */
+
+class WP_REST_Request
+{
+    /**
+     * Null when the body is not JSON. Any JSON value when it is, e.g. a number.
+     *
+     * @return mixed
+     */
+    public function get_json_params() {}
+}

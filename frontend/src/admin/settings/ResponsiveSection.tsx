@@ -1,5 +1,5 @@
 import { __, sprintf } from '@wordpress/i18n'
-import { InputNumber, Segmented } from 'antd'
+import { InputNumber, Radio } from 'antd'
 import { useState } from 'react'
 
 import { BREAKPOINT_LIMITS, type Breakpoints, breakpointsFromQueries, isValidBreakpoints } from '../../shared/settings'
@@ -42,9 +42,10 @@ export default function ResponsiveSection({ config, onChange }: SectionProps) {
         icon={DevicesIcon}
         title={__('Breakpoints', 'nomistyle')}
       >
-        <Segmented
+        <Radio.Group
           block
-          onChange={setMode}
+          onChange={event => setMode(event.target.value)}
+          optionType="button"
           options={[
             { label: __('Theme', 'nomistyle'), value: 'theme' },
             { label: __('Custom', 'nomistyle'), value: 'custom' }

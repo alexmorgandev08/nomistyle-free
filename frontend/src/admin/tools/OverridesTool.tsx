@@ -3,7 +3,9 @@ import { App, Button, Popconfirm, Table, type TableColumnsType } from 'antd'
 import { useState } from 'react'
 
 import { type OverridePost } from '../data'
+import HelpText from '../HelpText'
 import { useOverrides, useRemoveOverrides } from '../queries'
+import TitleLink from '../TitleLink'
 
 const PER_PAGE = 20
 
@@ -38,12 +40,10 @@ export default function OverridesTool() {
       key: 'title',
       render: (_, post) => (
         <div className="flex flex-col">
-          <a className="font-medium" href={post.editUrl}>
-            {post.title || __('(no title)', 'nomistyle')}
-          </a>
-          <small className="opacity-70">
+          <TitleLink href={post.editUrl}>{post.title || __('(no title)', 'nomistyle')}</TitleLink>
+          <HelpText>
             {post.type} · {post.status}
-          </small>
+          </HelpText>
         </div>
       ),
       title: __('Post', 'nomistyle')
@@ -75,8 +75,8 @@ export default function OverridesTool() {
       align: 'right',
       key: 'actions',
       render: (_, post) => (
-        <div className="flex justify-end gap-2">
-          <Button href={post.viewUrl} rel="noopener noreferrer" size="small" target="_blank">
+        <div className="flex justify-end gap-1">
+          <Button href={post.viewUrl} rel="noopener noreferrer" size="small" target="_blank" type="text">
             {__('View', 'nomistyle')}
           </Button>
           <Popconfirm
@@ -86,7 +86,7 @@ export default function OverridesTool() {
             onConfirm={() => removePost(post)}
             title={__('Remove the overrides?', 'nomistyle')}
           >
-            <Button color="danger" size="small" variant="outlined">
+            <Button danger size="small" type="text">
               {__('Remove', 'nomistyle')}
             </Button>
           </Popconfirm>

@@ -18,7 +18,7 @@ class PluginPageActions
                 'title' => __('Settings', 'nomistyle'),
             ],
             [
-                'url'   => 'https://wordpress.org/support/plugin/nomistyle/',
+                'url'   => Config::SUPPORT_URL,
                 'title' => __('Support', 'nomistyle'),
             ],
         ];

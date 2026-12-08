@@ -96,7 +96,7 @@ export default function PresetsSection({ hasValues, label, onApply, type, values
         type={type}
         values={values}
       />
-      <div className="-mt-2 mb-3 flex items-center justify-end gap-2 px-4">
+      <div className="gs-presets__actions flex items-center justify-end gap-2">
         <DescribeStyle label={label} onApply={onApply} type={type} />
         <SavePreset onSave={saved.save} values={values} />
       </div>

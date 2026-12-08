@@ -1,5 +1,8 @@
 vendor/
 assets/
+# scripts/build.mjs builds here, then swaps the folder in.
+assets.building/
+assets.previous/
 languages/
 node_modules
 dist

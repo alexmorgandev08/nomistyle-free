@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { adminData } from '../data'
 import { useExclusions, usePostSearch, useSetExclusion } from '../queries'
 import SettingRow from '../SettingRow'
+import TitleLink from '../TitleLink'
 import { DocumentsIcon, ListIcon, SearchIcon } from '../settingsIcons'
 import { useDebouncedValue } from '../useDebouncedValue'
 import AdvancedConditions from './AdvancedConditions'
@@ -31,7 +32,7 @@ function PostTypes({ onChange, postTypes }: { onChange: (postTypes: string[]) =>
       icon={DocumentsIcon}
       title={__('Content types', 'nomistyle')}
     >
-      <div className="flex flex-wrap gap-x-6 gap-y-2.5">
+      <div className="flex flex-col gap-2">
         {adminData.postTypes.map(postType => (
           <Checkbox
             checked={postTypes.includes(postType.name)}
@@ -123,7 +124,7 @@ function Exclusions() {
             {exclusions.data.map(post => (
               <li key={post.id}>
                 <span>
-                  <a href={post.editUrl}>{post.title}</a> <small>{post.type}</small>
+                  <TitleLink href={post.editUrl}>{post.title}</TitleLink> <small>{post.type}</small>
                 </span>
                 <Button
                   aria-label={sprintf(

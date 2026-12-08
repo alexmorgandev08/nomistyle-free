@@ -52,7 +52,7 @@ final class CssGenerator
             }
         }
 
-        return implode("\n", array_filter($parts, 'strlen'));
+        return implode("\n", array_filter($parts, static fn ($part) => $part !== ''));
     }
 
     /**

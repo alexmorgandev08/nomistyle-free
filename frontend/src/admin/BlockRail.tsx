@@ -1,3 +1,4 @@
+import { Search } from "lucide-react";
 import { useState } from "react";
 import { __, _n, sprintf } from "@wordpress/i18n";
 
@@ -7,6 +8,7 @@ import { countValues } from "../shared/values";
 import { type Config } from "./data";
 import { lockedBlocks } from "./lockedBlocks";
 import ProBadge from "./upgrade/ProBadge";
+import { Icon } from "../codenomi-ui/Icon";
 
 const GROUPS: { id: BlockGroup; label: string }[] = [
   { id: "text", label: __("Text", "nomistyle") },
@@ -67,23 +69,7 @@ export default function BlockRail({
           </span>
         </div>
         <div className="gs-rail__search">
-          <svg aria-hidden viewBox="0 0 24 24">
-            <circle
-              cx="11"
-              cy="11"
-              fill="none"
-              r="7"
-              stroke="currentColor"
-              strokeWidth="2"
-            />
-            <path
-              d="m20 20-3.5-3.5"
-              fill="none"
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeWidth="2"
-            />
-          </svg>
+          <Icon icon={Search} />
           <input
             aria-label={__("Search blocks", "nomistyle")}
             onChange={(event) => setSearch(event.target.value)}

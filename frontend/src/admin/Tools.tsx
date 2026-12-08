@@ -15,16 +15,10 @@ const OVERRIDES: ToolSection = {
 
 const TOOLS = [OVERRIDES, ...proTools()]
 
-/** Tools: a tool list on the left, the open tool on the right. The tool is in the URL (#/tools/overrides). */
+/** Tools: tabs at the top, the open tool below. The tool is in the URL (#/tools/overrides). */
 export default function Tools() {
   return (
-    <SectionPage
-      basePath="tools"
-      idPrefix="gs-tools"
-      navLabel={__('Tools', 'nomistyle')}
-      sections={TOOLS}
-      title={__('Tools', 'nomistyle')}
-    >
+    <SectionPage basePath="tools" sections={TOOLS}>
       {tool => tool.render()}
     </SectionPage>
   )

@@ -1,34 +1,95 @@
 import { __ } from '@wordpress/i18n'
-import { Alert, Button } from 'antd'
-import { useEffect } from 'react'
-import { Navigate, NavLink, Route, Routes } from 'react-router'
+import { Alert, Button, Card, Typography } from 'antd'
+import { Bot, KeyRound, Palette, Settings as SettingsIcon, SwatchBook, Wrench } from 'lucide-react'
+import { type ReactNode, useEffect } from 'react'
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router'
 
-import ThemeToggle from '../shared/components/ThemeToggle'
+import { CodenomiShell, Icon } from '../codenomi-ui'
+import AiConnections from './aiConnections/AiConnections'
 import { themeClass, useUiTheme } from '../shared/theme'
 import { useConfigStore, useIsDirty } from './configStore'
 import DesignSystem from './design/DesignSystem'
 import GlobalStyles from './GlobalStyles'
+import NomiLogo from './NomiLogo'
+import { PageActionsProvider, usePageActionsSlot } from './PageActions'
 import PlanBadge from './plan/PlanBadge'
 import { useSaveConfig } from './queries'
 import Settings from './Settings'
+import { licenseSection } from './settings/planSections'
 import Tools from './Tools'
 import ProOnlyBadge from './upgrade/ProOnlyBadge'
 import { SHOW_PRO_FEATURES } from './upgrade/showProFeatures'
 
-const ROUTES = [
-  { label: __('Global Styles', 'nomistyle'), path: 'styles' },
-  { label: __('Design System', 'nomistyle'), path: 'design', pro: true },
-  { label: __('Tools', 'nomistyle'), path: 'tools' },
-  { label: __('Settings', 'nomistyle'), path: 'settings' }
-].filter(item => SHOW_PRO_FEATURES || !item.pro)
+interface Page {
+  icon: ReactNode
+  key: string
+  label: ReactNode
+  title: string
+}
+
+/** The main menu, in the order of the WordPress submenu (src/Menu.php). Keys are the routes. */
+const PAGES: Page[] = [
+  { icon: <Icon icon={Palette} />, key: '/styles', label: __('Global Styles', 'nomistyle'), title: __('Global Styles', 'nomistyle') },
+  ...(SHOW_PRO_FEATURES
+    ? [
+        {
+          icon: <Icon icon={SwatchBook} />,
+          key: '/design',
+          label: (
+            <span className="inline-flex items-center gap-1.5">
+              {__('Design System', 'nomistyle')}
+              <ProOnlyBadge />
+            </span>
+          ),
+          title: __('Design System', 'nomistyle')
+        }
+      ]
+    : []),
+  { icon: <Icon icon={Wrench} />, key: '/tools', label: __('Tools', 'nomistyle'), title: __('Tools', 'nomistyle') },
+  ...(SHOW_PRO_FEATURES
+    ? [
+        {
+          icon: <Icon icon={Bot} />,
+          key: '/mcp-server',
+          label: (
+            <span className="inline-flex items-center gap-1.5">
+              {__('MCP Server', 'nomistyle')}
+              <ProOnlyBadge />
+            </span>
+          ),
+          title: __('MCP Server', 'nomistyle')
+        }
+      ]
+    : []),
+  { icon: <Icon icon={SettingsIcon} />, key: '/settings', label: __('Settings', 'nomistyle'), title: __('Settings', 'nomistyle') }
+]
+
+const license = licenseSection()
+
+const LICENSE_PAGE: Page | null = license
+  ? { icon: <Icon icon={KeyRound} />, key: '/license', label: license.label, title: license.label }
+  : null
+
+/** Pages that change the saved settings with Save changes. The other pages save their own data. */
+const DRAFT_PAGES = new Set(['/styles', '/settings'])
+
+const menuItems = PAGES.flatMap(({ icon, key, label }) => [
+  ...(key === '/settings' ? [{ type: 'divider' as const }] : []),
+  { icon, key, label }
+])
+
+const bottomMenuItems = LICENSE_PAGE ? [{ icon: LICENSE_PAGE.icon, key: LICENSE_PAGE.key, label: LICENSE_PAGE.label }] : []
 
 export default function App() {
-  const [theme] = useUiTheme()
+  const [theme, setTheme] = useUiTheme()
+  const location = useLocation()
+  const navigate = useNavigate()
   const draft = useConfigStore(state => state.draft)
   const setDraft = useConfigStore(state => state.setDraft)
   const discard = useConfigStore(state => state.discard)
   const isDirty = useIsDirty()
   const save = useSaveConfig()
+  const pageActions = usePageActionsSlot()
 
   useEffect(() => {
     if (!isDirty) return undefined
@@ -37,61 +98,68 @@ export default function App() {
     return () => window.removeEventListener('beforeunload', warn)
   }, [isDirty])
 
-  return (
-    <div className={`gs-admin ${themeClass(theme)}`}>
-      <header className="gs-admin__header">
-        <div className="gs-admin__brand">
-          <h1>Nomi Style</h1>
-          <PlanBadge />
-        </div>
-        <nav className="gs-admin__tabs">
-          {ROUTES.map(item => (
-            <NavLink className={({ isActive }) => `inline-flex items-center gap-1.5${isActive ? ' is-active' : ''}`} key={item.path} to={`/${item.path}`}>
-              {item.label}
-              {item.pro && <ProOnlyBadge />}
-            </NavLink>
-          ))}
-        </nav>
-        <div className="gs-admin__actions">
-          <ThemeToggle />
-          {save.isSuccess && !isDirty && <span className="gs-admin__saved">{__('Saved', 'nomistyle')}</span>}
-          {isDirty && <span className="gs-admin__unsaved">{__('Unsaved changes', 'nomistyle')}</span>}
-          {isDirty && (
-            <Button className="h-9 px-4" onClick={discard}>
-              {__('Discard', 'nomistyle')}
-            </Button>
-          )}
-          <Button
-            className="h-9 px-4"
-            disabled={!isDirty}
-            loading={save.isPending}
-            onClick={() => save.mutate(draft)}
-            type="primary"
-          >
+  const activeKey = `/${location.pathname.split('/')[1] ?? ''}`
+  const page = [...PAGES, ...(LICENSE_PAGE ? [LICENSE_PAGE] : [])].find(item => item.key === activeKey) ?? PAGES[0]
+
+  // A page with its own actions (<PageActions>, e.g. Design System) shows them here instead of Save changes.
+  // Pages that save their own data (Tools, License) show Save changes only while other changes wait.
+  const showSave = !pageActions.own && (DRAFT_PAGES.has(page.key) || isDirty)
+  const actions = (
+    <>
+      <PlanBadge />
+      <span className="contents" ref={pageActions.ref} />
+      {showSave && (
+        <>
+          {save.isSuccess && !isDirty && <Typography.Text type="secondary">{__('Saved', 'nomistyle')}</Typography.Text>}
+          {isDirty && <Typography.Text type="warning">{__('Unsaved changes', 'nomistyle')}</Typography.Text>}
+          {isDirty && <Button onClick={discard}>{__('Discard', 'nomistyle')}</Button>}
+          <Button disabled={!isDirty} loading={save.isPending} onClick={() => save.mutate(draft)} type="primary">
             {__('Save changes', 'nomistyle')}
           </Button>
-        </div>
-      </header>
-
-      {save.isError && (
-        <Alert
-          className="gs-admin__notice"
-          closable={{ onClose: () => save.reset() }}
-          showIcon
-          title={__('Saving failed. Check your connection and try again.', 'nomistyle')}
-          type="error"
-        />
+        </>
       )}
+    </>
+  )
 
-      <main className="gs-admin__body">
-        <Routes>
-          <Route element={<GlobalStyles config={draft} onChange={setDraft} />} path="/styles/:type?" />
-          {SHOW_PRO_FEATURES && <Route element={<DesignSystem />} path="/design" />}
-          <Route element={<Tools />} path="/tools/:section?" />
-          <Route element={<Settings config={draft} onChange={setDraft} />} path="/settings/:section?" />
-          <Route element={<Navigate replace to="/styles" />} path="*" />
-        </Routes>
-      </main>
+  return (
+    <div className={`gs-admin ${themeClass(theme)}`}>
+      <CodenomiShell
+        actions={actions}
+        activeKey={page.key}
+        bottomMenuItems={bottomMenuItems}
+        logo={<NomiLogo />}
+        menuItems={menuItems}
+        onNavigate={navigate}
+        onThemeModeChange={setTheme}
+        pluginName="Nomi Style"
+        pluginSlug="nomistyle"
+        themeMode={theme}
+        title={page.title}
+      >
+        {save.isError && (
+          <Alert
+            className="mb-4"
+            closable={{ onClose: () => save.reset() }}
+            showIcon
+            title={__('Saving failed. Check your connection and try again.', 'nomistyle')}
+            type="error"
+          />
+        )}
+
+        <PageActionsProvider value={pageActions.value}>
+          <Routes>
+            <Route element={<GlobalStyles config={draft} onChange={setDraft} />} path="/styles/:type?" />
+            {SHOW_PRO_FEATURES && <Route element={<DesignSystem />} path="/design" />}
+            <Route element={<Tools />} path="/tools/:section?" />
+            {SHOW_PRO_FEATURES && <Route element={<AiConnections />} path="/mcp-server" />}
+            <Route element={<Settings config={draft} onChange={setDraft} />} path="/settings/:section?" />
+            {license && <Route element={<Card>{license.render({ config: draft, onChange: setDraft })}</Card>} path="/license" />}
+            {/* Old links to the License section of Settings. */}
+            {license && <Route element={<Navigate replace to="/license" />} path="/settings/license" />}
+            <Route element={<Navigate replace to="/styles" />} path="*" />
+          </Routes>
+        </PageActionsProvider>
+      </CodenomiShell>
     </div>
   )
 }

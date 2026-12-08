@@ -46,7 +46,7 @@ export default function BlockEditorSection({ config, onChange }: SectionProps) {
         icon={UsersIcon}
         title={__('Roles that can edit styles', 'nomistyle')}
       >
-        <div className="flex flex-wrap gap-x-6 gap-y-2.5">
+        <div className="flex flex-col gap-2">
           {adminData.roles.map(role =>
             role.name === ALWAYS_ALLOWED ? (
               <Tooltip key={role.name} title={__('Administrators can always edit styles.', 'nomistyle')}>

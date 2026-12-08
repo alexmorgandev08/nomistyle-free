@@ -1,3 +1,5 @@
+import path from 'node:path'
+
 /**
  * Tailwind 3.4 for the admin app (frontend/src/admin/tailwind.css). The editor bundle does not use it.
  * - preflight off: wp-admin and antd keep their own base styles.
@@ -9,7 +11,11 @@
  */
 export default {
   // Only the admin app uses utilities; shared code holds CSS words (block, fixed…) that must not match.
-  content: ['./frontend/src/admin/**/*.tsx'],
+  // An add-on's build (GS_OVERLAY_DIR, see vite.config.ts) also scans the add-on's admin files.
+  content: [
+    './frontend/src/admin/**/*.tsx',
+    ...(process.env.GS_OVERLAY_DIR ? [path.join(path.resolve(process.env.GS_OVERLAY_DIR), 'admin/**/*.tsx')] : [])
+  ],
   // JS words in the source (array.filter, resize events, `if (!block)`) that are also utility names.
   blocklist: ['!block', 'filter', 'resize'],
   corePlugins: {

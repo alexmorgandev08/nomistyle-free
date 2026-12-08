@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { __, sprintf } from '@wordpress/i18n'
 import { type KeyboardEvent, type PointerEvent } from 'react'
@@ -15,6 +16,7 @@ import {
   parseRgba,
   rgbToHsv
 } from '../color'
+import { Icon } from '../../codenomi-ui/Icon'
 
 export interface Swatch {
   color: string
@@ -192,9 +194,7 @@ export default function ColorPanel({ fallback, onChange, swatches, value }: Colo
               </option>
             ))}
           </select>
-          <svg aria-hidden viewBox="0 0 24 24">
-            <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.5" />
-          </svg>
+          <Icon icon={ChevronDown} />
         </div>
         <output className="gs-picker__text">{text}</output>
       </div>

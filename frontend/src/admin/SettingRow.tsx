@@ -1,15 +1,11 @@
-import { __, sprintf } from '@wordpress/i18n'
-import { Tooltip } from 'antd'
 import { type ReactNode } from 'react'
-
-import { InfoIcon } from './settingsIcons'
 
 interface SettingRowProps {
   /** Shown after the title, e.g. a PRO tag. */
   badge?: ReactNode
   /** The control: shown on the right, or under the text when `stacked`. */
   children: ReactNode
-  /** Help text, shown in a tooltip on the info icon. Screen readers read it with the title. */
+  /** Help text, shown under the title. */
   description?: string
   icon?: ReactNode
   /** Dim the title and help text, e.g. for a Pro feature shown in the free plugin. */
@@ -21,7 +17,10 @@ interface SettingRowProps {
   titleId?: string
 }
 
-/** One setting in a settings card: icon, title and info tooltip on the left, the control on the right. */
+/**
+ * One setting in a settings card: icon, title and help text on the left, the control on the right.
+ * The help text stays visible: users need it to choose, so it is not hidden in a tooltip.
+ */
 export default function SettingRow({
   badge,
   children,
@@ -40,28 +39,17 @@ export default function SettingRow({
             {icon}
           </span>
         )}
-        <h3 className="gs-setting-row__title" id={titleId}>
-          {title}
-        </h3>
-        {description && (
-          <>
-            <Tooltip title={description} trigger={['hover', 'focus']}>
-              <button
-                aria-label={sprintf(
-                  /* translators: %s: setting name */
-                  __('About %s', 'nomistyle'),
-                  title
-                )}
-                className="gs-setting-row__info"
-                type="button"
-              >
-                {InfoIcon}
-              </button>
-            </Tooltip>
-            <span className="sr-only">{description}</span>
-          </>
-        )}
-        {badge}
+        <div className="gs-setting-row__body">
+          <div className="gs-setting-row__head">
+            <h3 className="gs-setting-row__title" id={titleId}>
+              {title}
+            </h3>
+            {badge}
+          </div>
+          {description && (
+<p className="gs-setting-row__description">{description}</p>
+          )}
+        </div>
       </div>
       <div className="gs-setting-row__control">{children}</div>
     </div>

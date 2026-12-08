@@ -71,9 +71,12 @@ final class Scope
      */
     public static function themeMediaQueries()
     {
-        if (class_exists('WP_Theme_JSON') && method_exists('WP_Theme_JSON', 'get_viewport_media_queries')) {
+        // WordPress 7.1 added this method; the plugin supports older versions, so call it only when it exists.
+        $getQueries = ['WP_Theme_JSON', 'get_viewport_media_queries'];
+
+        if (\is_callable($getQueries)) {
             $viewport = \function_exists('wp_get_global_settings') ? wp_get_global_settings(['viewport']) : null;
-            $queries  = \WP_Theme_JSON::get_viewport_media_queries($viewport);
+            $queries  = \call_user_func($getQueries, $viewport);
 
             return array_filter(
                 [

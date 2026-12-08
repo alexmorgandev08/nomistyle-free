@@ -21,11 +21,11 @@ afterEach(cleanup)
 
 describe('free plan sections', () => {
   it('lists the Pro-only sections, each with a PRO tag', () => {
-    expect(featureSections.map(section => section.id)).toEqual(['third-party', 'ai', 'mcp', 'import-export'])
+    expect(featureSections.map(section => section.id)).toEqual(['third-party', 'ai', 'import-export'])
     expect(featureSections.every(section => section.badge)).toBe(true)
   })
 
-  it.each(['third-party', 'ai', 'mcp', 'import-export', 'license'])('%s links to the pricing page', id => {
+  it.each(['third-party', 'ai', 'import-export', 'license'])('%s links to the pricing page', id => {
     const section = sections.find(item => item.id === id)!
     render(
       <>

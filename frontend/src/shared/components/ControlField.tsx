@@ -1,3 +1,4 @@
+import { ChevronDown, RotateCcw } from 'lucide-react'
 import { useState } from 'react'
 import { __, sprintf } from '@wordpress/i18n'
 import { type KeyboardEvent } from 'react'
@@ -8,6 +9,7 @@ import ColorField from './ColorField'
 import { type Swatch } from './ColorPanel'
 import SegmentedControl from './SegmentedControl'
 import { useDraft } from './useDraft'
+import { Icon } from '../../codenomi-ui/Icon'
 
 export type PaletteColor = Swatch
 
@@ -66,10 +68,7 @@ export default function ControlField({ control, inheritedFrom, inheritedValue, o
           title={__('Reset', 'nomistyle')}
           type="button"
         >
-          <svg aria-hidden fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24">
-            <path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5" />
-            <path d="M3.5 3.5v5h5" />
-          </svg>
+          <Icon icon={RotateCcw} />
         </button>
       )}
     </div>
@@ -127,9 +126,7 @@ function Input({ control, inheritedValue, onChange, palette, value }: Omit<Contr
               </option>
             ))}
           </select>
-          <svg aria-hidden className="gs-input__chevron" viewBox="0 0 24 24">
-            <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" />
-          </svg>
+          <Icon className="gs-input__chevron" icon={ChevronDown} />
         </div>
       )
     }

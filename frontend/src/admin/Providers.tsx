@@ -1,11 +1,10 @@
-import { StyleProvider } from '@ant-design/cssinjs'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { App as AntApp, ConfigProvider } from 'antd'
 import { type ReactNode } from 'react'
 import { HashRouter } from 'react-router'
 
+import { CodenomiProvider } from '../codenomi-ui'
 import { useUiTheme } from '../shared/theme'
-import { antTheme } from './antTheme'
+import { NOMI_BRAND } from './brand'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -13,20 +12,19 @@ const queryClient = new QueryClient({
   }
 })
 
-/** Server data (TanStack Query), hash routing (wp-admin owns the real URL) and the antd theme. */
+/**
+ * Server data (TanStack Query), hash routing (wp-admin owns the real URL) and the Codenomi theme.
+ * The light/dark choice comes from the store the block-editor panel shares (shared/theme.ts).
+ */
 export default function Providers({ children }: { children: ReactNode }) {
   const [uiTheme] = useUiTheme()
 
   return (
     <QueryClientProvider client={queryClient}>
       <HashRouter>
-        {/* hashPriority="high" drops antd's :where() wrapper, so wp-admin form CSS cannot override it. */}
-        <StyleProvider hashPriority="high">
-          <ConfigProvider theme={antTheme(uiTheme)}>
-            {/* AntApp gives modal.confirm() the theme above (App.useApp()). */}
-            <AntApp component={false}>{children}</AntApp>
-          </ConfigProvider>
-        </StyleProvider>
+        <CodenomiProvider brand={NOMI_BRAND} dark={uiTheme === 'dark'} pluginSlug="nomistyle">
+          {children}
+        </CodenomiProvider>
       </HashRouter>
     </QueryClientProvider>
   )

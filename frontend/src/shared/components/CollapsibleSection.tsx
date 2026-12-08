@@ -1,5 +1,7 @@
+import { ChevronDown } from 'lucide-react'
 import { useId, useState } from 'react'
 import { type ReactNode } from 'react'
+import { Icon } from '../../codenomi-ui/Icon'
 
 interface CollapsibleSectionProps {
   children: ReactNode
@@ -20,9 +22,7 @@ export default function CollapsibleSection({ children, className, initialOpen = 
       <button aria-controls={bodyId} aria-expanded={open} className="gs-collapsible__head" onClick={() => setOpen(!open)} type="button">
         <span className="gs-collapsible__title">{title}</span>
         {status}
-        <svg aria-hidden className="gs-collapsible__chevron" viewBox="0 0 24 24">
-          <path d="M6.5 9.5 12 15l5.5-5.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-        </svg>
+        <Icon className="gs-collapsible__chevron" icon={ChevronDown} />
       </button>
       <div className="gs-collapsible__body" hidden={!open} id={bodyId}>
         {children}
