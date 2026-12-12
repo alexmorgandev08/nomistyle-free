@@ -1,8 +1,8 @@
-=== Nomi Style ===
+=== Nomi Style – Block Styles for Tables, Headings, Lists and More ===
 Contributors: alexmorgandev
-Tags: block styles, gutenberg, table, accordion, design
+Tags: block styles, gutenberg, table, typography, design
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.2
 Stable tag: 0.0.1
 License: GPLv2 or later
@@ -12,65 +12,82 @@ Style tables, headings, lists, quotes, accordions, buttons and images across you
 
 == Description ==
 
-Nomi Style gives core blocks a consistent design without writing CSS. Set a style once and every matching block on your site follows it, including the posts you already published.
+**Give every core block on your site one clean, consistent design, without writing CSS.**
 
-Gutenberg handles your content. Nomi Style handles how it looks.
+👉 Want to try it first? Click **Live Preview** above. Nomi Style opens in your browser with sample content. No install needed.
 
-= Restyle existing content without editing it =
+Gutenberg handles your content. Nomi Style handles how it looks. Set a table style once, and every table on your site follows it, including the posts you already published.
 
-Nomi Style never changes your saved posts. It adds its styles when a page is shown. Change a table style once, and thousands of existing tables update with it.
+= No new blocks. Your blocks, styled. =
+
+Many block plugins add their own blocks. When you remove the plugin, those blocks break. Nomi Style works with the core blocks you already use. It never changes your saved posts. It adds its styles when a page is shown.
+
+* Restyle thousands of existing tables, headings and lists in one step.
+* Deactivate the plugin, and your blocks show your theme's default design again. Nothing breaks.
+* Works with block themes, classic themes and hybrid themes.
+
+= Style your content in 3 steps =
+
+1. Go to Nomi Style → Global Styles and pick a block, for example Table.
+2. Choose one of the 9 presets, or set your own colors, borders, spacing and fonts.
+3. Click Save changes. Every table on your site now uses the new style.
 
 = Supported blocks =
 
-* Table: header, cells, borders, row stripes, hover color, and stacked rows on small screens.
-* Heading: size, weight, color and spacing for H2, H3 and H4.
-* List: markers, spacing, nested lists and boxed lists.
-* Quote: boxes, borders, quote icon and citation.
-* Details / Accordion: header, icon, open state and content.
-* Button: colors, shape, text and hover style.
-* Image: frames, corners, shadows and captions.
+* **Table:** header, cells, borders, row stripes, hover color, and stacked rows on small screens.
+* **Heading:** size, weight, color and spacing for H2, H3 and H4.
+* **List:** markers, spacing, nested lists and boxed lists.
+* **Quote:** boxes, borders, quote icon and citation.
+* **Details / Accordion:** header, icon, open state and content.
+* **Button:** colors, shape, text and hover style.
+* **Image:** frames, corners, shadows and captions.
 
 = Three levels of control =
 
-1. Global: one style for every block of a type, in Nomi Style → Global Styles.
-2. Post: change the style for one post, in the editor's post sidebar.
-3. Block: change one block, in the block sidebar.
+1. **Global:** one style for every block of a type, in Nomi Style → Global Styles.
+2. **Post:** a different style for one post. Select a block, open the Nomi Style panel and choose This post.
+3. **Block:** a different style for one block. In the same panel, choose This block.
 
-A later level always wins, so a single post or block can look different when it needs to.
+A later level always wins. So one post or one block can look different when it needs to.
 
 = Features =
 
-* 63 ready-made presets, 9 for each block. Apply one, then adjust it.
-* Live preview that shows sample blocks in your active theme.
-* Tablet and mobile font sizes for headings, and a stacked table layout on small screens.
-* Uses the breakpoints of your theme and WordPress, or your own breakpoints from Settings → Responsive.
-* Hover styles for colors and shadows.
-* Readability check that warns about low color contrast. Click Fix to correct the problem.
-* Choose which post types Nomi Style applies to, and exclude single posts.
-* Force Style: gives Nomi Style priority when your theme overrides it.
-* Light and dark admin theme.
+* **63 ready-made presets**, 9 for each block. Apply one, then adjust it.
+* **Live preview** that shows sample blocks in your active theme.
+* **Responsive:** tablet and mobile font sizes for headings, and a stacked table layout on small screens.
+* **Breakpoints** from your theme and WordPress, or your own from Settings → Responsive.
+* **Hover styles** for colors and shadows.
+* **Readability check** that warns about low color contrast. Click Fix to correct the problem.
+* **Scope:** choose the post types to style, and exclude single posts.
+* **Force Style:** gives Nomi Style priority when your theme's CSS wins.
+* **Light and dark** admin theme.
 
 = Block editor =
 
 * Use the ⋯ menu in the Nomi Style panel to copy, paste or reset a style, or to edit the global style.
-* Show style source: see if a value comes from the global, post or block style.
+* **Show style source:** see if a value comes from the global, post or block style.
 * Turn post styles and block styles on or off, and choose the roles that can edit styles.
-* Show the theme.json colors of your theme in the color pickers.
+* Use the theme.json colors of your theme in the color pickers.
 
 = Tools =
 
-* Overrides: see every post that has its own post style or block styles. Open the post, or remove its overrides. Nomi Style saves a revision of the post first.
+* **Overrides:** see every post that has its own post style or block styles. Open the post, or remove its overrides. Nomi Style saves a revision of the post first.
 
-= Advanced settings =
+= Fast and light =
 
-* CSS output: load the global styles from a cached file or as inline CSS.
-* Load CSS only for the blocks used on the page.
-* Content area selector: limit the styles to the content area of your theme.
-* Regenerate CSS, reset everything, and delete all data when you uninstall the plugin.
+* Load the global styles from a cached CSS file or as inline CSS.
+* Load CSS only for the blocks that the page uses.
+* Limit the styles to the content area of your theme with a content area selector.
+* No JavaScript on the front end. Your pages get CSS only.
 
 = Privacy =
 
 Nomi Style does not collect data, does not track you and does not connect to external services. Your settings stay in your WordPress database.
+
+= Support and source code =
+
+* Ask questions and report bugs in the [support forum](https://wordpress.org/support/plugin/nomistyle/).
+* The full source code is public on [GitHub](https://github.com/alexmorgandev08/nomistyle).
 
 == Installation ==
 
@@ -96,23 +113,48 @@ Your blocks show your theme's default design again. Your content does not change
 
 Nomi Style works with block themes, classic themes and hybrid themes. If your theme's CSS wins over a Nomi Style setting, turn on Force Style in Nomi Style → Settings.
 
+= Does it add new blocks to the editor? =
+
+No. Nomi Style styles the core blocks of WordPress. You keep using the Table, Heading, List, Quote, Details, Button and Image blocks.
+
 = Can one post look different from the rest? =
 
-Yes. Open the post in the editor and change its style in the Nomi Style panel of the post sidebar. You can also style a single block from the block sidebar.
+Yes. Open the post in the editor and select a block. In the Nomi Style panel of the block sidebar, choose This post. To style only that block, choose This block.
 
 = Can I turn Nomi Style off for one post? =
 
-Yes. Turn it off in the post sidebar in the editor, or add the post under Nomi Style → Settings → Excluded content.
+Yes. Turn off "Use Nomi Style on this post" in the post sidebar. Or add the post under Nomi Style → Settings → Where it applies.
+
+= Does it work with the Classic Editor or page builders? =
+
+Nomi Style styles blocks. Content from the Classic Editor or a page builder has no blocks, so it keeps the style of your theme.
 
 = Does Nomi Style replace Global Styles in the Site Editor? =
 
 No. It works next to them. Nomi Style adds styling options for content blocks, per post and per block styles, and support for classic and hybrid themes.
+
+= Will it slow down my site? =
+
+No. Nomi Style adds only CSS, and no JavaScript, to your pages. You can load CSS only for the blocks that a page uses, from a cached file.
+
+= Where can I get help? =
+
+Use the [support forum](https://wordpress.org/support/plugin/nomistyle/) on WordPress.org. Search the existing topics first, then create a new topic.
 
 = Where is the source code? =
 
 The readable source of the JavaScript and CSS is in the `frontend/src` folder of the plugin, next to the built files in `assets`. Build it with `pnpm install` and `pnpm build`.
 
 The full source code and build tools are also public on GitHub: [github.com/alexmorgandev08/nomistyle](https://github.com/alexmorgandev08/nomistyle).
+
+== Screenshots ==
+
+1. Global Styles: pick a block and apply one of 9 presets. The live preview shows the result in your active theme.
+2. Change colors, borders, spacing and fonts. The readability check warns about low color contrast.
+3. Give one block its own style: choose This block in the Nomi Style panel and pick a preset.
+4. Give one post its own style: choose This post, and every heading in the post follows it.
+5. Settings: choose the post types to style, and exclude single posts.
+6. Tools → Overrides: see every post with its own styles, open it, or remove its overrides.
 
 == Changelog ==
 

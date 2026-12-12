@@ -1,0 +1,37 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Nomi Style demo",
+    "description": "Nomi Style with a demo post that uses core blocks.",
+    "author": "alexmorgandev",
+    "categories": [
+      "Content"
+    ]
+  },
+  "landingPage": "/wp-admin/admin.php?page=nomistyle#/styles",
+  "preferredVersions": {
+    "php": "8.2",
+    "wp": "latest"
+  },
+  "steps": [
+    {
+      "step": "login",
+      "username": "admin",
+      "password": "password"
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "nomistyle"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php\nrequire_once '/wordpress/wp-load.php';\n$content = <<<'HTML'\n<!-- wp:paragraph -->\n<p>This post uses only core blocks. Nomi Style gives them one design. Change a style in Nomi Style → Global Styles, then reload this post.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Compare the plans</h2>\n<!-- /wp:heading -->\n\n<!-- wp:table -->\n<figure class=\"wp-block-table\"><table><thead><tr><th>Plan</th><th>Sites</th><th>Price</th></tr></thead><tbody><tr><td>Starter</td><td>1</td><td>$29</td></tr><tr><td>Business</td><td>5</td><td>$79</td></tr><tr><td>Agency</td><td>25</td><td>$199</td></tr></tbody></table><figcaption class=\"wp-element-caption\">Prices per year</figcaption></figure>\n<!-- /wp:table -->\n\n<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">What you get</h3>\n<!-- /wp:heading -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li>One design for every table on your site</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>A different style for one post or one block</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>No CSS to write</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>Gutenberg handles your content. Nomi Style handles how it looks.</p>\n<!-- /wp:paragraph --><cite>Nomi Style</cite></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:details -->\n<details class=\"wp-block-details\"><summary>Does Nomi Style change my posts?</summary><!-- wp:paragraph {\"placeholder\":\"Type / to add a hidden block\"} -->\n<p>No. It adds styles when a page is shown. Your saved content stays the same.</p>\n<!-- /wp:paragraph --></details>\n<!-- /wp:details -->\n\n<!-- wp:buttons -->\n<div class=\"wp-block-buttons\"><!-- wp:button -->\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"#\">Get started</a></div>\n<!-- /wp:button --></div>\n<!-- /wp:buttons -->\nHTML;\nwp_insert_post(array('post_title' => 'Nomi Style demo', 'post_status' => 'publish', 'post_content' => $content));\n"
+    }
+  ]
+}
