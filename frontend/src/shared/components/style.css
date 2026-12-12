@@ -1062,6 +1062,11 @@
   margin: 0;
 }
 
+/* wp-admin sets every paragraph to 13px. Thumbnail text follows the size of the thumbnail. */
+.gs-thumb p {
+  font-size: inherit;
+}
+
 .gs-thumb table {
   border-collapse: collapse;
   width: 100%;
@@ -1091,7 +1096,9 @@
   padding-left: 0.8em;
 }
 
+/* The quote text is the main part of the sample, so it is a little larger than the citation. */
 .gs-thumb blockquote p {
+  font-size: 1.3em;
   margin: 0 0 0.3em;
 }
 
