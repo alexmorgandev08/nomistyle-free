@@ -87,7 +87,7 @@ Nomi Style does not collect data, does not track you and does not connect to ext
 = Support and source code =
 
 * Ask questions and report bugs in the [support forum](https://wordpress.org/support/plugin/nomistyle/).
-* The full source code is public on [GitHub](https://github.com/alexmorgandev08/nomistyle).
+* The full source code is public on [GitHub](https://github.com/alexmorgandev08/nomistyle-free).
 
 == Installation ==
 
@@ -145,7 +145,7 @@ Use the [support forum](https://wordpress.org/support/plugin/nomistyle/) on Word
 
 The readable source of the JavaScript and CSS is in the `frontend/src` folder of the plugin, next to the built files in `assets`. Build it with `pnpm install` and `pnpm build`.
 
-The full source code and build tools are also public on GitHub: [github.com/alexmorgandev08/nomistyle](https://github.com/alexmorgandev08/nomistyle).
+The full source code and build tools are also public on GitHub: [github.com/alexmorgandev08/nomistyle-free](https://github.com/alexmorgandev08/nomistyle-free).
 
 == Screenshots ==
 
