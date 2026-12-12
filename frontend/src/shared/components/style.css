@@ -57,7 +57,9 @@
   --gs-mono: ui-monospace, Menlo, Consolas, monospace;
   --gs-radius: 8px;
   --gs-field-h: 30px;
-  --gs-label-w: 96px;
+
+  /* Narrow enough that "Theme default" fits the color field in the 280px editor sidebar. */
+  --gs-label-w: 88px;
   --gs-section-x: 14px;
 }
 
@@ -334,6 +336,7 @@
   min-width: 0;
   outline: 0;
   padding: 0;
+  text-overflow: ellipsis;
   width: 100%;
 }
 
@@ -381,6 +384,11 @@
   position: absolute;
   right: 9px;
   width: 12px;
+}
+
+/* A smaller gap than number fields, so "Theme default" fits next to the swatch in the editor sidebar. */
+.gs-input--color {
+  gap: 4px;
 }
 
 .gs-input__swatch {
@@ -1133,11 +1141,13 @@
   padding-inline-end: 6px !important;
 }
 
-/* Thumbnails for heading, button and image */
+/* Thumbnails for heading, button and image. Heading lines stay on one line: the editor tiles are 52px high. */
 .gs-thumb--heading h2,
 .gs-thumb--heading h3 {
   font-size: 11px !important;
   margin: 0 0 3px !important;
+  overflow: hidden;
+  white-space: nowrap;
 }
 
 .gs-thumb--heading h3 {
@@ -1147,6 +1157,13 @@
 .gs-thumb--heading p {
   color: #6b7280;
   margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* The editor tile has room for the two headings only. */
+.gs-preset__thumb .gs-thumb--heading p {
+  display: none;
 }
 
 .gs-thumb--button {

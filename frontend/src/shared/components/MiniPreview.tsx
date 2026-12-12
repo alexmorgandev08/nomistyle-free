@@ -90,8 +90,8 @@ function Sample({ type }: { type: string }) {
     case 'heading':
       return (
         <div>
-          <h2 className="gs wp-block-heading">Section title</h2>
-          <h3 className="gs wp-block-heading">Sub heading</h3>
+          <h2 className="gs wp-block-heading">Title</h2>
+          <h3 className="gs wp-block-heading">Subtitle</h3>
           <p>Body text under it.</p>
         </div>
       )

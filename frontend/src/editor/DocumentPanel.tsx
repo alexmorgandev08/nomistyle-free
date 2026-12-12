@@ -38,7 +38,7 @@ export default function DocumentPanel() {
               <p className="gs-document-panel__heading">{__('Post overrides', 'nomistyle')}</p>
               {Object.keys(context.postStyles).length === 0 ? (
                 <p className="gs-document-panel__empty">
-                  {__('None. Select a supported block (table, heading, list, quote, accordion, button or image), open its Styles tab and choose "Whole post" to override it for this post.', 'nomistyle')}
+                  {__('None. Select a table, heading, list, quote, accordion, button or image. In its Styles tab, choose "This post" in the Nomi Style panel.', 'nomistyle')}
                 </p>
               ) : (
                 <ul>
