@@ -1,7 +1,8 @@
 // Builds an installable production zip: dist/nomistyle-<version>.zip.
 //
 // 1. Builds fresh assets (tsc + vite) unless --skip-build is passed.
-// 2. Copies only the runtime files (and the readable source) into build/<slug>/, a staging folder.
+// 2. Copies only the runtime files into build/<slug>/, a staging folder. The readable source is not
+//    shipped: the readme links to the public repository, as WordPress.org allows.
 // 3. Runs `composer install --no-dev` inside the staging folder, so the zip gets a
 //    production vendor/ while your working vendor/ (PHPUnit etc.) stays untouched.
 // 4. Zips the staging folder and checks the archive has what WordPress needs.
@@ -17,11 +18,9 @@ const ROOT = path.resolve(import.meta.dirname, '..')
 /** Nomi Style's package. */
 export const FREE_PLAN = {
   build: { args: ['build'], command: 'pnpm', cwd: ROOT },
-  forbidden: ['.env', 'node_modules/', 'tests/', 'vendor/phpunit/'],
+  forbidden: ['.env', 'frontend/', 'node_modules/', 'tests/', 'vendor/phpunit/'],
   required: ['nomistyle.php', 'readme.txt', 'backend/bootstrap.php', 'schema/blocks.json', 'assets/admin.js', 'assets/editor.js', 'vendor/autoload.php'],
   runtime: ['nomistyle.php', 'readme.txt', 'backend', 'schema', 'assets', 'languages', 'composer.json', 'composer.lock'],
-  // WordPress.org asks for the readable source next to the built files. Tests are left out.
-  sourceFiles: ['frontend/src', 'package.json', 'pnpm-lock.yaml', 'tsconfig.json', 'vite.config.ts', 'tailwind.config.mjs', 'postcss.config.mjs', 'scripts/build.mjs'],
   slug: 'nomistyle',
   source: ROOT,
   dist: path.join(ROOT, 'dist')
@@ -59,14 +58,6 @@ export function makeZip(plan, { skipBuild = false } = {}) {
   for (const item of plan.runtime) {
     const source = path.join(plan.source, item)
     if (existsSync(source)) cpSync(source, path.join(stage, item), { recursive: true })
-  }
-
-  const skippedSource = /\.test\.[a-z]+$/
-  for (const item of plan.sourceFiles ?? []) {
-    const source = path.join(plan.source, item)
-    if (existsSync(source)) {
-      cpSync(source, path.join(stage, item), { filter: file => !skippedSource.test(path.basename(file)), recursive: true })
-    }
   }
 
   step('Installing production PHP dependencies (no dev packages)')

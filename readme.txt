@@ -4,7 +4,7 @@ Tags: block styles, gutenberg, table, typography, design
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.0.1
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -143,9 +143,7 @@ Use the [support forum](https://wordpress.org/support/plugin/nomistyle/) on Word
 
 = Where is the source code? =
 
-The readable source of the JavaScript and CSS is in the `frontend/src` folder of the plugin, next to the built files in `assets`. Build it with `pnpm install` and `pnpm build`.
-
-The full source code and build tools are also public on GitHub: [github.com/alexmorgandev08/nomistyle-free](https://github.com/alexmorgandev08/nomistyle-free).
+The JavaScript and CSS in the `assets` folder are built files. The readable source and the build tools are public on GitHub: [github.com/alexmorgandev08/nomistyle-free](https://github.com/alexmorgandev08/nomistyle-free). The `frontend/src` folder holds the source. Build it with `pnpm install` and `pnpm build`.
 
 == Screenshots ==
 
@@ -158,7 +156,7 @@ The full source code and build tools are also public on GitHub: [github.com/alex
 
 == Changelog ==
 
-= 0.0.1 =
+= 1.0.0 =
 * First release.
 * Styles for the Table, Heading, List, Quote, Details / Accordion, Button and Image blocks.
 * Global, post and block style levels.
@@ -168,7 +166,7 @@ The full source code and build tools are also public on GitHub: [github.com/alex
 
 == Upgrade Notice ==
 
-= 0.0.1 =
+= 1.0.0 =
 First release.
 
 == Credits ==

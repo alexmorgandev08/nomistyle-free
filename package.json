@@ -1,6 +1,6 @@
 {
   "name": "ra",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "license": "ISC",
   "author": "ra",
   "type": "module",
@@ -35,7 +35,7 @@
     "test:watch": "vitest --watch=true --ui=false",
     "ts-check": "tsc",
     "type-cov": "pnpx type-coverage -p ./tsconfig.json --strict --details",
-    "update-ver": "node scripts/update-version.js",
+    "update-ver": "node scripts/update-version.mjs -p nomistyle",
     "zip": "node scripts/zip.mjs",
     "zip:pro": "node scripts/zip.mjs --pro"
   },

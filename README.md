@@ -72,8 +72,8 @@ a single React:
   the block editor.
 
 `pnpm zip` builds fresh assets. Then it copies the runtime files (`nomistyle.php`, `readme.txt`, `backend/`,
-`schema/`, `assets/`, `languages/`) and the readable source (`frontend/src` and its build config) into
-`build/`. It runs `composer install --no-dev` there, so your working `vendor/` does not change. The zip
+`schema/`, `assets/`, `languages/`) into `build/`. The readable source (`frontend/src`) is not in the zip: the
+readme links to this repository. It runs `composer install --no-dev` there, so your working `vendor/` does not change. The zip
 fails if a required file is missing or a dev file (`.env`, `node_modules/`, `tests/`, PHPUnit) is in it.
 Use `pnpm zip --skip-build` to keep the current `assets/`. The version comes from the plugin header in
 `nomistyle.php`.
