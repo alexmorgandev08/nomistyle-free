@@ -31,7 +31,7 @@ class Config
 
     public const VAR_PREFIX = 'GUTEN_STYLE_';
 
-    public const VERSION = '1.0.0';
+    public const VERSION = '1.0.1';
 
     public const DB_VERSION = '0.1.0';
 

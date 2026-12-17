@@ -4,7 +4,7 @@ Tags: block styles, gutenberg, table, typography, design
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -156,6 +156,11 @@ The JavaScript and CSS in the `assets` folder are built files. The readable sour
 
 == Changelog ==
 
+= 1.0.1 =
+* Fix: the Nomi Style page showed a message for developers while it loaded. It now shows an outline of the page.
+* Fix: the Nomi Style page starts sooner. It no longer waits for the scripts of other plugins.
+* New: a clear error when plugin files are missing.
+
 = 1.0.0 =
 * First release.
 * Styles for the Table, Heading, List, Quote, Details / Accordion, Button and Image blocks.
@@ -165,6 +170,9 @@ The JavaScript and CSS in the `assets` folder are built files. The readable sour
 * Overrides tool, editor ⋯ menu, CSS output options and custom breakpoints.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+The Nomi Style page loads faster and shows an outline of the page while it loads.
 
 = 1.0.0 =
 First release.

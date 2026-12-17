@@ -3,7 +3,7 @@
  * Plugin Name:       Nomi Style
  * Plugin URI:        https://wordpress.org/plugins/nomistyle/
  * Description:       Style tables, headings, lists, quotes, accordions, buttons and images across your whole site, per post or per block. No CSS needed.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Author:            CodeNomi
  * Author URI:        https://profiles.wordpress.org/alexmorgandev/
  * Text Domain:       nomistyle
